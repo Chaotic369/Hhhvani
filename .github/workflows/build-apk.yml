@@ -69,6 +69,8 @@ jobs:
         if: failure()
         working-directory: ${{ env.ANDROID_DIR }}
         run: |
+          echo "=== WHAT WENT WRONG ==="
+          grep -A20 "What went wrong" build.log || true
           echo "=== COMPILER ERRORS ==="
           grep -nE "^e: |\[ksp\]|error:|Unresolved|cannot be provided|MissingBinding" build.log | head -80 || true
 
